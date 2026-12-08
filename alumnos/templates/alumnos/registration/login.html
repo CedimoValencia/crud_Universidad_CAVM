@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión CAVM</title>
+    {# [CAVM] Enlace a la hoja de estilos con la etiqueta static #}
+    <link rel="stylesheet" href="{% static 'alumnos/css/estilos_CAVM.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h2>Iniciar sesión</h2>
+
+        {# [CAVM] form.errors es verdadero cuando las credenciales son incorrectas #}
+        {% if form.errors %}
+            <ul class="errores">
+                {% for error in form.non_field_errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Iniciar sesión</button>
+        </form>
+        <p class="ayuda-pie"><a href="{% url 'register' %}">Crear cuenta</a></p>
+    </div>
+</body>
+</html>

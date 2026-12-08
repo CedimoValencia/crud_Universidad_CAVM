@@ -1,0 +1,90 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumnos CAVM</title>
+    <link rel="stylesheet" href="{% static 'alumnos/css/estilos_CAVM.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Lista de alumnos</h1>
+
+        <div class="barra-usuario">
+            {% if user.is_authenticated %}
+                <span>Bienvenido, <strong>{{ user.username }}</strong></span>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">Cerrar sesión</button>
+                </form>
+            {% else %}
+                <span>
+                    <a href="{% url 'login' %}">Iniciar sesión</a> |
+                    <a href="{% url 'register' %}">Registrarse</a>
+                </span>
+            {% endif %}
+        </div>
+
+        {# [CAVM] Formulario de búsqueda. method="get" envía el texto en la URL como ?q=texto. #}
+        {# name="q" es el nombre del parámetro que lee request.GET.get('q') en la vista. #}
+        {# value="{{ q }}" conserva en el campo el texto que se buscó. #}
+        <form method="get" action="{% url 'alumno_list' %}" class="buscador">
+            <input type="text" name="q" value="{{ q }}" placeholder="Buscar por nombre o apellidos">
+            <button type="submit">Buscar</button>
+            {# [CAVM] El enlace Limpiar solo aparece si hay una búsqueda activa. #}
+            {% if q %}
+                <a class="btn-limpiar" href="{% url 'alumno_list' %}">Limpiar</a>
+            {% endif %}
+        </form>
+
+        {# [CAVM] Mensaje con el texto buscado y la cantidad de resultados. #}
+        {% if q %}
+            <p>Resultados para: <strong>{{ q }}</strong> ({{ alumnos|length }})</p>
+        {% endif %}
+
+        {% if user.is_authenticated %}
+            <a class="btn" href="{% url 'create_alumno' %}">Agregar alumno</a>
+        {% endif %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Apellidos</th>
+                    <th>Fecha de nacimiento</th>
+                    {% if user.is_authenticated %}
+                        <th>Acciones</th>
+                    {% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for alumno in alumnos %}
+                <tr>
+                    <td>{{ alumno.nombre }}</td>
+                    <td>{{ alumno.apellidos }}</td>
+                    <td>{{ alumno.fecha_nac }}</td>
+                    {% if user.is_authenticated %}
+                        <td>
+                            <a href="{% url 'update_alumno' alumno.pk %}">Editar</a> |
+                            <a href="{% url 'delete_alumno' alumno.pk %}">Eliminar</a>
+                        </td>
+                    {% endif %}
+                </tr>
+                {% empty %}
+                <tr>
+                    {# [CAVM] Mensaje distinto si no hubo resultados en la búsqueda. #}
+                    <td colspan="4">
+                        {% if q %}No se encontraron alumnos con "{{ q }}".{% else %}No hay alumnos registrados.{% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {# [CAVM] El enlace del PDF lleva ?q=texto cuando hay búsqueda, #}
+        {# y urlencode convierte espacios y acentos a un formato válido para la URL. #}
+        <a class="btn" href="{% url 'generar_pdf_alumno' %}{% if q %}?q={{ q|urlencode }}{% endif %}">Generar PDF</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,144 @@
+/* [CAVM] Hoja de estilos compartida por todas las plantillas de la app */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #eef2f7;
+    margin: 0;
+    padding: 30px 15px;
+    color: #222;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+h1, h2 {
+    color: #1f3a5f;
+    margin-top: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+th {
+    background-color: #1f3a5f;
+    color: #ffffff;
+    padding: 10px;
+    text-align: left;
+}
+td {
+    padding: 10px;
+    border-bottom: 1px solid #d5dbe3;
+}
+tr:hover td {
+    background-color: #f3f7fc;
+}
+
+form p {
+    margin: 12px 0;
+}
+label {
+    display: inline-block;
+    min-width: 130px;
+    font-weight: bold;
+}
+input[type="text"],
+input[type="password"],
+input[type="date"],
+input[type="email"] {
+    padding: 8px;
+    border: 1px solid #aab4c3;
+    border-radius: 5px;
+    width: 250px;
+}
+
+button, .btn {
+    background-color: #2b6cb0;
+    color: #ffffff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+}
+button:hover, .btn:hover {
+    background-color: #1f4f85;
+}
+.btn-peligro {
+    background-color: #c53030;
+}
+.btn-peligro:hover {
+    background-color: #9b2424;
+}
+a {
+    color: #2b6cb0;
+}
+
+.barra-usuario {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+.barra-usuario form {
+    margin: 0;
+}
+
+.errores {
+    background-color: #fff5f5;
+    border: 1px solid #c53030;
+    color: #9b2424;
+    padding: 10px 10px 10px 30px;
+    border-radius: 5px;
+}
+
+.ayuda-pie {
+    margin-top: 15px;
+}
+
+/* [CAVM] Estilos del buscador (tarea adicional de 2a oportunidad) */
+.buscador {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+/* Campo de búsqueda: bordes redondeados y resalte al seleccionarlo (:focus) */
+.buscador input[type="text"] {
+    flex: 1;
+    max-width: 380px;
+    padding: 10px 14px;
+    border: 2px solid #aab4c3;
+    border-radius: 25px;
+    font-size: 14px;
+    outline: none;
+}
+.buscador input[type="text"]:focus {
+    border-color: #2b6cb0;
+    box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.2);
+}
+
+/* Botón Buscar */
+.buscador button {
+    border-radius: 25px;
+    padding: 10px 22px;
+    font-weight: bold;
+}
+
+/* Enlace Limpiar */
+.btn-limpiar {
+    color: #c53030;
+    text-decoration: none;
+    font-size: 14px;
+}
+.btn-limpiar:hover {
+    text-decoration: underline;
+}

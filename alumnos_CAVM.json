@@ -1,0 +1,29 @@
+[
+{
+  "model": "alumnos.alumno",
+  "pk": 2,
+  "fields": {
+    "nombre": "Ruben",
+    "apellidos": "Trinidad",
+    "fecha_nac": "2005-06-02"
+  }
+},
+{
+  "model": "alumnos.alumno",
+  "pk": 3,
+  "fields": {
+    "nombre": "Oscar",
+    "apellidos": "Rios",
+    "fecha_nac": "2005-04-03"
+  }
+},
+{
+  "model": "alumnos.alumno",
+  "pk": 4,
+  "fields": {
+    "nombre": "Carlos",
+    "apellidos": "Saya",
+    "fecha_nac": "2005-01-11"
+  }
+}
+]

@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eliminar alumno CAVM</title>
+    {# [CAVM] Enlace a la hoja de estilos compartida #}
+    <link rel="stylesheet" href="{% static 'alumnos/css/estilos_CAVM.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Eliminar alumno</h1>
+        <p>¿Seguro que quieres eliminar a {{ alumno.nombre }} {{ alumno.apellidos }}?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn-peligro">Sí, eliminar</button>
+            <a href="{% url 'alumno_list' %}">Cancelar</a>
+        </form>
+    </div>
+</body>
+</html>

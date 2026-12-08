@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inicio CAVM</title>
+    <link rel="stylesheet" href="{% static 'alumnos/css/inicio_CAVM.css' %}">
+</head>
+<body>
+    <header class="hero_CAVM">
+        <h1 id="titulo_CAVM">Sistema de Alumnos CAVM</h1>
+        <p>ITS Acayucan · Programación Web · Práctica 15</p>
+        <a class="boton_CAVM" href="{% url 'alumno_list' %}">Ver alumnos</a>
+    </header>
+
+    <main class="tarjetas_CAVM">
+        <div class="tarjeta_CAVM">
+            <h2>Registro</h2>
+            <p>Agrega, edita y elimina alumnos.</p>
+        </div>
+        <div class="tarjeta_CAVM">
+            <h2>Búsqueda</h2>
+            <p>Filtra alumnos por cualquier dato.</p>
+        </div>
+        <div class="tarjeta_CAVM">
+            <h2>Reportes PDF</h2>
+            <p>Genera el listado en PDF.</p>
+        </div>
+    </main>
+
+    <script src="{% static 'alumnos/js/efectos_CAVM.js' %}"></script>
+</body>
+</html>
